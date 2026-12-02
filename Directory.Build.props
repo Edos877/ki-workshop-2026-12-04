@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Läuft auch, wenn nur eine neuere .NET-Version (z. B. .NET 10) installiert ist -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+</Project>

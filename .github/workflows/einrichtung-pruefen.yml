@@ -1,0 +1,40 @@
+# Prüft, ob die Einrichtung aus der README auf Windows, macOS und Linux grün ist.
+name: Einrichtung prüfen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: C#-Tests (erwartet 18)
+        run: dotnet test
+
+      - name: Bonus-Tests (erwartet 15)
+        run: dotnet test
+        working-directory: bonus
+
+      - name: TypeScript-Tests (erwartet 11)
+        run: |
+          npm ci
+          npm test
+        working-directory: ts
