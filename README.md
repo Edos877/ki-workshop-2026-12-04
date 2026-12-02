@@ -44,6 +44,12 @@ Visual Studio 2022 oder neuer bringt .NET bereits mit. Auf Firmenrechnern ohne
 Adminrechte fragen Sie bitte vorab Ihre IT. Linux: siehe
 [Anleitung von Microsoft](https://learn.microsoft.com/dotnet/core/install/linux).
 
+**Einrichtung mit einem KI-Agenten (Claude Code, Copilot und andere):** Lassen
+Sie den Agenten gerne prüfen und testen. Fehlende Programme installieren Sie
+aber bitte selbst wie oben beschrieben. Agenten weichen sonst gern auf eine
+vorübergehende Installation in einem Temp-Ordner aus: Der Test ist dann grün,
+im Workshop fehlt das Programm aber wieder.
+
 ### Schritt 3: Repo klonen und testen
 
 ```bash
