@@ -4,14 +4,47 @@
 von [KI-Fit](https://ki-fit.com). Ein kleiner, fiktiver Bestellservice eines
 Onlineshops: kein Produktivcode, keine echten Daten, keine Zugangsdaten.
 
-## Einrichtung (bitte vor dem Workshop testen)
+## Einrichtung (bitte vor dem Workshop testen, etwa 10 Minuten)
 
 Benötigt:
 - Git
-- **.NET SDK 8 oder neuer**, empfohlen: [.NET 10](https://dotnet.microsoft.com/download) (aktuelle LTS-Version)
-- **Node.js 22 oder 24** (LTS, nur für die TypeScript-Variante; mindestens 20.19)
+- **.NET SDK**, Version 8 oder neuer (getestet mit 8, 10 und 11)
+- **Node.js 22 oder neuer**, nur für die optionale TypeScript-Variante
 - Visual Studio, VS Code oder Rider
 - Claude Code und/oder GitHub Copilot mit Ihrer Lizenz
+
+### Schritt 1: Prüfen, was schon installiert ist
+
+Öffnen Sie ein Terminal (Windows: „Terminal“ oder „PowerShell“, Mac: „Terminal“)
+und geben Sie ein:
+
+```bash
+git --version
+dotnet --list-sdks
+node -v
+```
+
+- `dotnet --list-sdks` zeigt eine Zeile, die mit 8, 9, 10 oder 11 beginnt: .NET ist bereit.
+- `node -v` zeigt v22 oder höher: Node.js ist bereit.
+- Meldet das Terminal „command not found“ oder „wird nicht erkannt“ oder bleibt
+  die Ausgabe leer, fehlt das Programm. Dann weiter mit Schritt 2, sonst direkt zu Schritt 3.
+
+### Schritt 2: Fehlendes installieren
+
+| | Windows (im Terminal eingeben) | Mac |
+|---|---|---|
+| Git | `winget install Git.Git` | Beim ersten `git --version` bietet macOS an, die Entwicklerwerkzeuge zu installieren: auf „Installieren“ klicken |
+| .NET SDK | `winget install Microsoft.DotNet.SDK.10` | Installer von [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0) (Mac mit Apple-Chip: „Arm64“) oder `brew install --cask dotnet-sdk` |
+| Node.js (optional) | `winget install OpenJS.NodeJS.LTS` | Installer „LTS“ von [nodejs.org](https://nodejs.org) |
+
+**Danach das Terminal schließen und neu öffnen.** Erst dann findet es die neu
+installierten Programme.
+
+Visual Studio 2022 oder neuer bringt .NET bereits mit. Auf Firmenrechnern ohne
+Adminrechte fragen Sie bitte vorab Ihre IT. Linux: siehe
+[Anleitung von Microsoft](https://learn.microsoft.com/dotnet/core/install/linux).
+
+### Schritt 3: Repo klonen und testen
 
 ```bash
 git clone https://github.com/Edos877/ki-workshop-2026-12-04.git
@@ -24,12 +57,20 @@ npm ci                 # installiert genau die Versionen aus package-lock.json
 npm test               # erwartet: 11 Tests bestanden
 ```
 
+Beim allerersten `dotnet test` zeigt .NET einen Begrüßungstext und einen Hinweis
+zu einem HTTPS-Zertifikat. Das ist normal, Sie müssen nichts tun. Der erste Lauf
+braucht Internet, weil Pakete geladen werden.
+
 Wenn beide Testläufe grün sind, ist alles bereit.
 
-**Falls etwas nicht klappt:** Prüfen Sie die Versionen mit `dotnet --list-sdks`
-und `node -v`. Löschen Sie bitte **nicht** die `package-lock.json`, auch wenn
-eine Fehlermeldung das vorschlägt. Schicken Sie die Fehlermeldung und die
-Ausgabe der beiden Befehle vor dem Workshop an uns, dann klären wir das vorab.
+### Falls etwas nicht klappt
+
+- **Windows, PowerShell meldet bei `npm` „Ausführung von Skripts ist deaktiviert“:**
+  Geben Sie stattdessen `npm.cmd ci` und `npm.cmd test` ein.
+- **Eine Fehlermeldung schlägt vor, `package-lock.json` zu löschen:** Bitte nicht
+  löschen. Meist ist Node.js zu alt, siehe Schritt 1.
+- **Sonst:** Schicken Sie uns die Fehlermeldung und die Ausgabe von
+  `dotnet --list-sdks` und `node -v`. Dann klären wir das vor dem Workshop.
 
 ## Aufbau
 
