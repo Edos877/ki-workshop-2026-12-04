@@ -4,7 +4,7 @@ Fiktiver Bestellservice für einen KI-Workshop. Kein Produktivcode.
 
 ## Technik
 - C#: .NET 8, xUnit, Nullable aktiviert
-- TypeScript: Node 22 (mindestens 20.19), Vitest (Ordner `ts/`)
+- TypeScript: Node 22 oder neuer, Vitest (Ordner `ts/`)
 
 ## Befehle
 - C#-Tests: `dotnet test`
