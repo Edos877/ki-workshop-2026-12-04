@@ -11,6 +11,10 @@ Fiktiver Bestellservice für einen KI-Workshop. Kein Produktivcode.
 - TypeScript-Tests: `cd ts && npm test`
 - Bonus-Aufgabe: `cd bonus && dotnet test`
 
+## Einrichtung prüfen
+- Folge der README, Abschnitt „Einrichtung“, Schritt 1 bis 3.
+- Fehlt Git, das .NET SDK oder Node.js: Installiere es nicht selbst, auch nicht vorübergehend in einen Temp- oder Projektordner. Nenne der Person den passenden Weg aus der README, Schritt 2, und bitte sie, danach das Terminal neu zu öffnen.
+
 ## Arbeitsweise
 - Vor größeren Änderungen erst einen Plan vorschlagen und auf Freigabe warten.
 - In kleinen Schritten arbeiten, nach jedem Schritt die Tests ausführen.
