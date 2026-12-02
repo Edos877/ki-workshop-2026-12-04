@@ -8,8 +8,8 @@ Onlineshops: kein Produktivcode, keine echten Daten, keine Zugangsdaten.
 
 Benötigt:
 - Git
-- **.NET 8 SDK** oder neuer (mit .NET 10 getestet)
-- **Node.js 20** oder neuer (nur für die TypeScript-Variante)
+- **.NET SDK 8 oder neuer**, empfohlen: [.NET 10](https://dotnet.microsoft.com/download) (aktuelle LTS-Version)
+- **Node.js 22 oder 24** (LTS, nur für die TypeScript-Variante; mindestens 20.19)
 - Visual Studio, VS Code oder Rider
 - Claude Code und/oder GitHub Copilot mit Ihrer Lizenz
 
@@ -25,6 +25,11 @@ npm test               # erwartet: 11 Tests bestanden
 ```
 
 Wenn beide Testläufe grün sind, ist alles bereit.
+
+**Falls etwas nicht klappt:** Prüfen Sie die Versionen mit `dotnet --list-sdks`
+und `node -v`. Löschen Sie bitte **nicht** die `package-lock.json`, auch wenn
+eine Fehlermeldung das vorschlägt. Schicken Sie die Fehlermeldung und die
+Ausgabe der beiden Befehle vor dem Workshop an uns, dann klären wir das vorab.
 
 ## Aufbau
 
