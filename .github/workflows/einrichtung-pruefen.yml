@@ -24,7 +24,8 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          # Immer die aktuelle LTS-Version, die Teilnehmende bei einer Neuinstallation bekommen
+          node-version: lts/*
 
       - name: C#-Tests (erwartet 18)
         run: dotnet test
