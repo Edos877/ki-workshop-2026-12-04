@@ -13,6 +13,8 @@ namespace Bestellservice;
 /// - Versand DE: 4,95 €, kostenlos ab 50 € (nach Rabatt)
 /// - Versand AT/CH: 9,90 €, kostenlos ab 100 € (nach Rabatt)
 /// - Umsatzsteuer: DE 19 %, AT 20 %, CH 0 % (Ausfuhr) auf Ware nach Rabatt plus Versand
+/// - Treuebonus für langjährige Kunden: mindert den Warenwert nach Rabatt, vor Versand und Steuer
+///   (Regeln siehe LoyaltyBonusCalculator)
 /// - Rundung: kaufmännisch auf 2 Nachkommastellen
 /// </summary>
 public class OrderService
@@ -93,15 +95,19 @@ public class OrderService
         if (order.Country == "AT") taxRate = 0.20m;
         // CH: Ausfuhrlieferung, keine Umsatzsteuer
         var tax = Math.Round((afterDisc + ship) * taxRate, 2, MidpointRounding.AwayFromZero);
-        var total = afterDisc + ship + tax;
+        var bonus = LoyaltyBonusCalculator.Calculate(order.Customer, afterDisc, order.CouponCode);
+        var total = afterDisc + ship + tax - bonus;
 
-        var result = new OrderResult(true, null, sub, disc, ship, tax, total);
+        var result = new OrderResult(true, null, sub, disc, ship, tax, total, bonus);
         _repository.Save(order, result);
 
         if (!string.IsNullOrWhiteSpace(order.Customer.Email))
         {
+            var de = CultureInfo.GetCultureInfo("de-DE");
             var body = "Hallo " + order.Customer.Name + ",\n\nvielen Dank für Ihre Bestellung.\nGesamtbetrag: "
-                + total.ToString("0.00", CultureInfo.GetCultureInfo("de-DE")) + " €\n\nIhr Shop-Team";
+                + total.ToString("0.00", de) + " EUR";
+            if (bonus > 0) body += "\nDarin berücksichtigt: Treuebonus " + bonus.ToString("0.00", de) + " EUR";
+            body += "\n\nIhr Shop-Team";
             _email.Send(order.Customer.Email, "Ihre Bestellung " + order.Id, body);
         }
 

@@ -7,7 +7,11 @@ public enum CustomerTier
     Gold,
 }
 
-public record Customer(string Id, string Name, string Email, CustomerTier Tier);
+public record Customer(string Id, string Name, string Email, CustomerTier Tier)
+{
+    /// <summary>Datum der ersten Bestellung. Leer bei Kunden ohne Historie.</summary>
+    public DateTime? CustomerSince { get; init; }
+}
 
 public record OrderItem(string Sku, string Name, decimal UnitPrice, int Quantity);
 
@@ -28,7 +32,8 @@ public record OrderResult(
     decimal Discount,
     decimal Shipping,
     decimal Tax,
-    decimal Total);
+    decimal Total,
+    decimal LoyaltyBonus = 0);
 
 public interface IOrderRepository
 {

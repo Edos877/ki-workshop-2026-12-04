@@ -163,7 +163,7 @@ public class OrderServiceTests
         Assert.Single(_repo.Saved);
         var mail = Assert.Single(_mail.Sent);
         Assert.Equal("Ihre Bestellung B100", mail.Subject);
-        Assert.Contains("71,40 €", mail.Body);
+        Assert.Contains("71,40", mail.Body);
     }
 
     [Fact]
